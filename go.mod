@@ -1,6 +1,6 @@
 module drone-zip
 
-go 1.25
+go 1.27
 
 require (
 	github.com/bmatcuk/doublestar/v4 v4.6.0
