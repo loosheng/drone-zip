@@ -1,4 +1,4 @@
-FROM alpine:3.19
+FROM scratch
 
-ADD drone-zip-release /bin/
+COPY drone-zip-release /bin/drone-zip-release
 ENTRYPOINT ["/bin/drone-zip-release"]

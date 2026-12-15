@@ -17,22 +17,13 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: stable
-
-      - name: Cache Go modules
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/go/pkg/mod
-            ~/.cache/go-build
-          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-          restore-keys: |
-            ${{ runner.os }}-go-
+          go-version-file: go.mod
+          cache: true
 
       - name: Format check
         run: |
           if [ "$(gofmt -s -l . | wc -l)" -gt 0 ]; then
-            echo "Code is not properly formatted. Run 'go fmt ./...'"
+            echo "Code is not properly formatted. Run 'gofmt -s -w .'"
             gofmt -s -l .
             exit 1
           fi
@@ -40,13 +31,8 @@ jobs:
       - name: Vet
         run: go vet ./...
 
-      - name: Generate test files
-        run: |
-          chmod +x scripts/generate-test-files.sh
-          sh scripts/generate-test-files.sh
-
       - name: Run tests
-        run: go test -v --count=1
+        run: go test -v -race -cover ./...
 
-      - name: Build test
-        run: go build -o release/drone-zip-release
+      - name: Build check
+        run: CGO_ENABLED=0 go build -o release/drone-zip-release .

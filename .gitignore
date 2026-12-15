@@ -1,11 +1,9 @@
-dist
-
-.idea
-
+dist/
+release/
+.idea/
 drone-zip
-
 drone-zip*
-
 .DS_Store
-test*/
+test/
+test-output/
 CLAUDE.md
